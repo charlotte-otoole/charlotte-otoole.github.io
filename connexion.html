@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion HTML</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #fff;
+    /* Image de fond : à placer dans images/fond.jpg (dégradé en secours) */
+    background: #3a2a30 url("images/fond.jpg") no-repeat center center fixed;
+    background-size: cover;
+    -webkit-background-size: cover;
+  }
+
+  /* Voile sombre pour la lisibilité */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(30, 15, 25, .55), rgba(30, 15, 25, .65));
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 18px 60px;
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    letter-spacing: .08em;
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .slogan {
+    text-align: center;
+    font-size: clamp(.9rem, 2.6vw, 1.1rem);
+    opacity: .9;
+    margin-bottom: 28px;
+  }
+
+  /* ---------- Services ---------- */
+  .services {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .service {
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 12px;
+    padding: 16px 18px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .service h2 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .service p {
+    font-size: .92rem;
+    line-height: 1.45;
+    opacity: .92;
+  }
+
+  .info {
+    margin-top: 22px;
+    text-align: center;
+    font-size: .95rem;
+    opacity: .9;
+  }
+
+  /* ---------- Fenêtre de connexion ---------- */
+  #login-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, .45);
+    padding: 16px;
+  }
+
+  .login-box {
+    width: min(320px, 86vw);
+    aspect-ratio: 1 / 1;
+    background: #fff;
+    color: #2b2024;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+  }
+
+  .login-box h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 1.5rem;
+  }
+
+  .login-box p {
+    font-size: .9rem;
+    color: #6b5a60;
+  }
+
+  .login-box input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #cdbfc4;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .login-box button {
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #b5476f;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .login-box button:hover { background: #9d3a5e; }
+
+  #error { color: #c0392b; font-size: .85rem; min-height: 1.1em; }
+
+  /* ---------- Galerie ---------- */
+  #gallery { display: none; width: 100%; max-width: 1100px; flex-direction: column; gap: 18px; align-items: center; }
+
+  #gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+
+  body.unlocked #login-overlay,
+  body.unlocked .services,
+  body.unlocked .info { display: none; }
+
+  body.unlocked #gallery { display: flex; }
+</style>
+</head>
+
+<body>
+<div class="page">
+  <h1>Charlotte Onglerie</h1>
+  <p class="slogan">Prothésiste ongulaire &amp; nail art — à domicile</p>
+
+  <section class="services">
+    <article class="service">
+      <h2>Décoration sur ongles</h2>
+      <p>Nail art personnalisé : motifs, dégradés, strass, chrome, French revisitée.</p>
+    </article>
+    <article class="service">
+      <h2>Pose d'ongles</h2>
+      <p>Gel, résine ou capsules américaines, avec une forme et une longueur choisies avec vous.</p>
+    </article>
+    <article class="service">
+      <h2>Vernis semi-permanent</h2>
+      <p>Une manucure soignée, brillante et tenace pendant plusieurs semaines.</p>
+    </article>
+    <article class="service">
+      <h2>Remplissage &amp; dépose</h2>
+      <p>Entretien de votre pose ou retrait en douceur pour préserver vos ongles naturels.</p>
+    </article>
+    <article class="service">
+      <h2>Déplacement à domicile</h2>
+      <p>Je viens chez vous avec tout le matériel, dans un cadre propre et confortable.</p>
+    </article>
+  </section>
+
+  <p class="info">Sur rendez-vous uniquement.</p>
+
+  <!-- Galerie (affichée après connexion) -->
+  <main id="gallery"></main>
+</div>
+
+<!-- Fenêtre de connexion -->
+<div id="login-overlay">
+  <form class="login-box" id="login-form" autocomplete="off">
+    <h3>Connexion</h3>
+    <p>Se connecter</p>
+    <input type="password" id="password" placeholder="Mot de passe" autofocus>
+    <div id="error"></div>
+    <button type="submit">Valider</button>
+  </form>
+</div>
+
+<script>
+  // Mot de passe (volontairement visible dans le code)
+  var MOT_DE_PASSE = "...";
+
+  // Liste des photos : à adapter selon le contenu du dossier "photos"
+  var PHOTOS = [
+    "photos/photo1.jpg",
+    "photos/photo2.jpg",
+    "photos/photo3.jpg",
+    "photos/photo4.jpg",
+    "photos/photo5.jpg"
+  ];
+
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var saisie = document.getElementById("password").value;
+
+    if (saisie === MOT_DE_PASSE) {
+      var galerie = document.getElementById("gallery");
+      PHOTOS.forEach(function (src) {
+        var img = document.createElement("img");
+        img.src = src;
+        img.alt = "Photo";
+        img.loading = "lazy";
+        galerie.appendChild(img);
+      });
+      document.body.classList.add("unlocked");
+      window.scrollTo(0, 0);
+    } else {
+      document.getElementById("error").textContent = "Mot de passe incorrect.";
+    }
+  });
+</script>
+</body>
+</html>
