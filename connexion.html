@@ -221,43 +221,41 @@
   // Mot de passe (volontairement visible dans le code)
   var MOT_DE_PASSE = "...";
 
-  // Liste des photos : à adapter selon le contenu du dossier "photos"
-  var PHOTOS = [
-    "photos/IMG_20260730_203730.jpg",
-    "photos/IMG_20260731_131901.jpg",
-    "photos/IMG_20260731_215459.jpg",
-    "photos/IMG_20260731_215523.jpg",
-    "photos/IMG_20260801_222256.jpg",
-    "photos/IMG_20260803_202521.jpg",
-    "photos/IMG_20260803_221614.jpg",
-    "photos/IMG_20260806_185820.jpg",
-    "photos/IMG_20260810_151407.jpg",
-    "photos/IMG_20260810_152023.jpg",
-    "photos/IMG_20260813_195603.jpg",
-    "photos/IMG_20260813_195620.jpg",
-    "photos/IMG_20260813_195709.jpg",
-    "photos/IMG_20260813_195929.jpg",
-    "photos/IMG_20260813_201116.jpg",
-    "photos/IMG_20260819_194252.jpg",
-    "photos/IMG_20260821_205103.jpg",
-    "photos/IMG_20260821_211557_1.jpg"
-  ];
+  // Dépôt GitHub dont on lit automatiquement le dossier "photos"
+  var DEPOT = "charlotte-otoole/charlotte-otoole.github.io";
+  var DOSSIER = "photos";
+
+  function afficherPhotos(noms) {
+    var galerie = document.getElementById("gallery");
+    noms.forEach(function (nom) {
+      var img = document.createElement("img");
+      img.src = DOSSIER + "/" + encodeURIComponent(nom);
+      img.alt = "Photo";
+      img.loading = "lazy";
+      galerie.appendChild(img);
+    });
+    document.body.classList.add("unlocked");
+    window.scrollTo(0, 0);
+  }
 
   document.getElementById("login-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var saisie = document.getElementById("password").value;
 
     if (saisie === MOT_DE_PASSE) {
-      var galerie = document.getElementById("gallery");
-      PHOTOS.forEach(function (src) {
-        var img = document.createElement("img");
-        img.src = src;
-        img.alt = "Photo";
-        img.loading = "lazy";
-        galerie.appendChild(img);
-      });
-      document.body.classList.add("unlocked");
-      window.scrollTo(0, 0);
+      // Lit le contenu du dossier "photos" du dépôt (toutes les images ajoutées)
+      fetch("https://api.github.com/repos/" + DEPOT + "/contents/" + DOSSIER)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (fichiers) {
+          var noms = fichiers
+            .filter(function (f) { return f.type === "file" && /\.(jpe?g|png|gif|webp|avif)$/i.test(f.name); })
+            .map(function (f) { return f.name; })
+            .sort();
+          afficherPhotos(noms);
+        })
+        .catch(function () {
+          document.getElementById("error").textContent = "Impossible de charger les photos, réessayez plus tard.";
+        });
     } else {
       document.getElementById("error").textContent = "Mot de passe incorrect.";
     }
